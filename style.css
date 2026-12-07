@@ -22,3 +22,29 @@
 .card-preview-area{min-width:0}.card-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.card-preview-heading span{color:var(--muted);font-size:.68rem}.card-canvas-wrap{max-width:430px;margin:0 auto;padding:8px;border:1px solid var(--line);border-radius:16px;background:#f4f0e8}.card-canvas-wrap canvas{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 25px rgba(0,0,0,.12)}.card-downloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.card-downloads button{padding:11px 7px;border:1px solid var(--line);border-radius:10px;background:#f7f4ed;color:var(--green);font:inherit;font-size:.78rem;font-weight:850;cursor:pointer}.card-downloads .card-download-primary{border-color:var(--green);background:var(--green);color:white}.card-export-note{margin:9px 0 0;color:var(--muted);font-size:.73rem;line-height:1.45}
 @media(max-width:760px){.card-studio{grid-template-columns:1fr}.card-preview-area{margin-top:12px}.card-canvas-wrap{max-width:380px}}
 @media(max-width:420px){.card-downloads{grid-template-columns:1fr}.card-preview-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* V2.0 — autenticação e controlo visual de acesso */
+body:not(.natal-access-granted)>:not(#natal-auth-gate){display:none!important}
+body.natal-access-granted>#natal-auth-gate{display:none!important}
+.natal-auth-gate{min-height:100vh;width:100%;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 15% 15%,rgba(216,173,87,.14),transparent 25%),var(--green)}
+.natal-auth-card{width:min(100%,460px);padding:clamp(22px,5vw,36px);border:1px solid rgba(216,173,87,.35);border-radius:22px;background:var(--cream);box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.natal-auth-eyebrow{margin:0 0 10px;color:var(--red);font-size:.7rem;font-weight:850;letter-spacing:.15em;text-align:center}
+.natal-auth-card h1{margin:0;color:var(--green);font-family:Georgia,serif;font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.12;text-align:center}
+.natal-auth-card h1 span{color:var(--red)}
+.natal-auth-intro{margin:12px 0 22px;color:var(--muted);font-size:.9rem;text-align:center}
+.natal-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.natal-auth-tabs button{padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--green);font:inherit;font-size:.85rem;font-weight:800}
+.natal-auth-tabs button.active{border-color:var(--green);background:var(--green);color:#fff}
+#natal-auth-form{display:grid;gap:8px}
+#natal-auth-form label{margin-top:5px;color:var(--green);font-size:.82rem;font-weight:800}
+#natal-auth-form input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:1rem}
+.natal-auth-submit{margin-top:10px;padding:13px;border:0;border-radius:10px;background:var(--red);color:#fff;font:inherit;font-weight:850;cursor:pointer}
+.natal-auth-submit:disabled{opacity:.6;cursor:wait}
+.natal-auth-reset,.natal-auth-logout{display:block;margin:13px auto 0;padding:7px 10px;border:0;background:transparent;color:var(--green);font:inherit;font-size:.8rem;font-weight:750;text-decoration:underline;cursor:pointer}
+.natal-auth-message{min-height:22px;margin:12px 0 0;color:var(--muted);font-size:.8rem;text-align:center}
+.natal-auth-message[data-type="error"]{color:#a52d35}
+.natal-auth-message[data-type="success"]{color:#1c563b}
+.natal-access-status{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:.88rem;text-align:center}
+.natal-access-status p{margin:8px 0 0;color:var(--muted)}
+.natal-auth-footnote{margin:18px 0 0;color:var(--muted);font-size:.72rem;line-height:1.5;text-align:center}
