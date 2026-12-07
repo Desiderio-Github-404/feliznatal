@@ -25,3 +25,7 @@ create policy "Users can read their own natal access"
 -- A activação futura será feita por Edge Function com segredo apenas no servidor.
 create index if not exists natal_access_status_expiry_idx
   on public.natal_access (status, expires_at);
+
+grant select on table public.natal_access to authenticated;
+revoke all on table public.natal_access from anon;
+revoke insert, update, delete on table public.natal_access from authenticated;
